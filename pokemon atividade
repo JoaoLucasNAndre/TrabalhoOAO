@@ -1,0 +1,72 @@
+<?php
+
+class Pokemon {
+    public $nome;
+    public $tipo;
+    public $experiencia;
+    public $vida;
+    public $ataque;
+    public $defesa;
+    public $velocidade;
+    public $nivel;
+
+    public function __construct($nome, $tipo, $vida, $ataque, $defesa, $velocidade) {
+        $this->nome = $nome;
+        $this->tipo = $tipo;
+        $this->experiencia = 0;
+        $this->nivel = 1;
+        $this->vida = $vida;
+        $this->ataque = $ataque;
+        $this->defesa = $defesa;
+        $this->velocidade = $velocidade;
+    }
+
+    public function batalhar() {
+        echo "{$this->nome} está batalhando!\n";
+        $this->ganharExperiencia(10);
+    }
+
+    public function ganharExperiencia($exp) {
+        $this->experiencia += $exp;
+        echo "{$this->nome} ganhou {$exp} de experiência.\n";
+
+        if ($this->experiencia >= 100) {
+            $this->subirNivel();
+            $this->experiencia = 0;
+        }
+    }
+
+    public function subirNivel() {
+        $this->nivel++;
+        $this->vida += 10;
+        $this->ataque += 5;
+        $this->defesa += 5;
+        $this->velocidade += 2;
+
+        echo "{$this->nome} subiu para o nível {$this->nivel}!\n";
+    }
+
+    public function mostrarDados() {
+        echo "Nome: {$this->nome}\n";
+        echo "Tipo: {$this->tipo}\n";
+        echo "Nível: {$this->nivel}\n";
+        echo "Experiência: {$this->experiencia}\n";
+        echo "Vida: {$this->vida}\n";
+        echo "Ataque: {$this->ataque}\n";
+        echo "Defesa: {$this->defesa}\n";
+        echo "Velocidade: {$this->velocidade}\n";
+        echo "------------------------\n";
+    }
+}
+
+$pokemon1 = new Pokemon("Pikachu", "Elétrico", 100, 55, 40, 90);
+$pokemon2 = new Pokemon("Charizard", "Fogo/Voador", 150, 84, 78, 100);
+
+$pokemon1->batalhar();
+$pokemon1->mostrarDados();
+
+$pokemon2->batalhar();
+$pokemon2->batalhar();
+$pokemon2->mostrarDados ();
+
+//TrabalhoDeJoãoLucas
